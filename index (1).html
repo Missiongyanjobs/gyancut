@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#262626">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Gyan Cut video editor</title>
+<meta name="claude:search" content="A professional multi-track mobile and desktop video editor in the browser, laid out like InShot with a CapCut-style effects library. Every text, sticker, photo, picture-in-picture video, blur region, cleanup mask, music and voice-over gets its own timeline track with trim, move, reorder, hide, lock and keyframes. Includes chroma key, reverse, filters, HD Clear, Face Glow, project saving and capability-aware export.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@600;800&family=Bebas+Neue&family=Inter:wght@400;600;700;800&family=Pacifico&family=Permanent+Marker&family=Poppins:wght@600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div id="app">
+  <header>
+    <button class="ib" id="newBtn" aria-label="Projects"></button>
+    <button class="ib" id="helpBtn" aria-label="Madad"></button>
+    <span class="sp"></span>
+    <button class="exp" id="exportBtn">Export</button>
+  </header>
+  <div id="stage"><canvas id="cv" width="720" height="1280"></canvas><button class="ib" id="fsx" aria-label="Full screen band karo"></button></div>
+  <div id="ctl">
+    <button class="ib" id="undoBtn" aria-label="Undo"></button>
+    <button class="ib" id="redoBtn" aria-label="Redo"></button>
+    <span class="sp"></span>
+    <button class="ib nb" id="tBack1" aria-label="1 second peeche">−1s</button>
+    <button class="ib nb" id="tPrevF" aria-label="Pichla frame"></button>
+    <button class="ib" id="playBtn" aria-label="Play"></button>
+    <button class="ib nb" id="tNextF" aria-label="Agla frame"></button>
+    <button class="ib nb" id="tFwd1" aria-label="1 second aage">+1s</button>
+    <span class="sp"></span>
+    <button class="ib" id="fsBtn" aria-label="Full screen"></button>
+  </div>
+  <div id="dock">
+    <div class="tools" id="tools"></div>
+    <div class="panel" id="panel" hidden></div>
+    <div id="tlwrap">
+      <div id="tl"><div id="tlin"></div></div>
+      <div id="ph"></div>
+      <div class="times"><button class="zb" id="zOut" aria-label="Timeline zoom out">−</button><button class="zb" id="zIn" aria-label="Timeline zoom in">+</button><b id="tNow">0:00.0</b><span id="tTot">0:00.0</span></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal" hidden><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<div id="hidden"></div>
+<input type="file" id="fileV" accept="video/*,image/*" multiple hidden>
+<input type="file" id="fileA" accept="audio/*" hidden>
+<input type="file" id="fileP" accept="video/*,image/*" multiple hidden>
+<input type="file" id="fileBg" accept="video/*,image/*" hidden>
+<script src="filters.js?v=2"></script>
+<script src="editor.js?v=2"></script>
+</body>
+</html>
